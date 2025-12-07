@@ -1,8 +1,8 @@
 # Feature Specification: Text Summarization with Local LLMs
 
-**Feature Branch**: `001-text-summarization`  
-**Created**: 2025-12-07  
-**Status**: Draft  
+**Feature Branch**: `001-text-summarization`
+**Created**: 2025-12-07
+**Status**: Draft
 **Input**: User description: "A Swift CLI tool to summarize given text using LLMs available through MacOS-native FoundationModels framework. The tool accepts required 'file' and optional 'prompt' parameters. `file` contains the text to summarize, and could be of type txt or md (markdown). `prompt` is the system prompt given to LLMs for summarizing text. If not exists, default prompt is used. Default prompt should be brief (summarize given text, use bullet points if text lists several things on a certain subject, etc)"
 
 ## Clarifications

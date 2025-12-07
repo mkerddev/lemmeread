@@ -8,23 +8,23 @@ Build a Swift CLI tool that summarizes text files using local LLMs via macOS Fou
 
 ## Technical Context
 
-**Language/Version**: Swift 6.0+  
-**Primary Dependencies**: FoundationModels (macOS built-in framework)  
-**Storage**: N/A (file I/O only, no persistence)  
-**Testing**: Swift Testing framework (native Swift 5.9+)  
-**Target Platform**: macOS 14.0+  
-**Project Type**: Single executable CLI + core library  
-**Performance Goals**: Summarize 5,000-word document in <30 seconds  
-**Constraints**: 1MB file size limit, offline-only (zero network calls), business logic unit tests only  
+**Language/Version**: Swift 6.0+
+**Primary Dependencies**: FoundationModels (macOS built-in framework)
+**Storage**: N/A (file I/O only, no persistence)
+**Testing**: Swift Testing framework (native Swift 5.9+)
+**Target Platform**: macOS 14.0+
+**Project Type**: Single executable CLI + core library
+**Performance Goals**: Summarize 5,000-word document in <30 seconds
+**Constraints**: 1MB file size limit, offline-only (zero network calls), business logic unit tests only
 **Scale/Scope**: MVP feature with 4 prioritized user stories, ~15 functional requirements
 
 ## Constitution Alignment
 
-✅ **Local-First & Offline-Only**: Zero network calls, FoundationModels local inference only  
-✅ **Clean Architecture**: ReadeoCore library (business logic) + CLI layer separation  
-✅ **Unit Tests Only**: Mock LLMService, test business logic in isolation  
-✅ **Protocol-Based Abstraction**: LLMService protocol enables testing and future flexibility  
-✅ **Single Responsibility**: Each module has clear, focused purpose  
+✅ **Local-First & Offline-Only**: Zero network calls, FoundationModels local inference only
+✅ **Clean Architecture**: ReadeoCore library (business logic) + CLI layer separation
+✅ **Unit Tests Only**: Mock LLMService, test business logic in isolation
+✅ **Protocol-Based Abstraction**: LLMService protocol enables testing and future flexibility
+✅ **Single Responsibility**: Each module has clear, focused purpose
 
 ## Implementation Strategy
 

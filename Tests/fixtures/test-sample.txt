@@ -1,0 +1,32 @@
+Sample Test Document
+
+This is a sample text document used for testing the readeo-cli summarization tool. It contains approximately 500 words to provide a realistic test case for the LLM summarization process.
+
+Introduction
+
+Text summarization is an essential natural language processing task that aims to create a concise and coherent summary of a longer document while preserving its key information and overall meaning. Automatic summarization has become increasingly important in our information-rich society, where people are overwhelmed with vast amounts of textual data from various sources such as news articles, research papers, social media posts, and business documents.
+
+Types of Summarization
+
+There are two main approaches to text summarization: extractive and abstractive summarization. Extractive summarization works by selecting the most important sentences or phrases from the original text and combining them to form a summary. This approach is simpler and more reliable but may result in summaries that lack coherence or contain redundant information.
+
+Abstractive summarization, on the other hand, involves understanding the content of the text and generating new sentences that capture the main ideas. This approach is more challenging but can produce more natural and concise summaries. Modern language models, particularly large language models (LLMs), have shown remarkable capabilities in abstractive summarization tasks.
+
+Applications
+
+Text summarization has numerous practical applications across different domains:
+
+- News aggregation: Automatically summarizing news articles to provide quick overviews
+- Research assistance: Helping researchers quickly understand the key findings of academic papers
+- Business intelligence: Summarizing reports and documents for executive decision-making
+- Content curation: Creating brief descriptions of web pages or blog posts
+- Legal document review: Condensing lengthy legal documents for faster review
+- Medical records: Summarizing patient histories and clinical notes
+
+Challenges
+
+Despite recent advances in natural language processing and machine learning, text summarization still faces several challenges. These include maintaining factual accuracy, preserving the author's intent, handling domain-specific terminology, dealing with multiple languages, and ensuring that summaries are both informative and readable.
+
+Conclusion
+
+As technology continues to evolve, text summarization tools are becoming more sophisticated and accessible. Local processing using frameworks like FoundationModels enables privacy-preserving summarization without sending sensitive documents to external servers. This makes summarization tools practical for both personal and professional use cases where data privacy is paramount.

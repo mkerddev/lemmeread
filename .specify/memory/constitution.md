@@ -1,50 +1,86 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# readeo-cli Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Local-First & Offline-Only
+All processing, LLM inference, and text summarization happens locally on the user's machine using the macOS-native FoundationModels framework. No network calls, no cloud dependencies, no internet required. This is non-negotiable—every feature must respect the local-only constraint.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clean Architecture: Separated Concerns
+The project maintains strict separation between CLI layer and business logic:
+- **ReadeoCore**: Standalone library containing all business logic, testable in isolation
+- **readeo-cli**: Thin CLI entry point for argument parsing and user interaction
+- Business logic must never depend on CLI infrastructure; CLI can be swapped without affecting core logic
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Unit Tests Only—Business Logic Only (NON-NEGOTIABLE)
+Tests cover business logic exclusively, not integration, end-to-end, or UI layers. No external service mocks unless the service is part of core logic (e.g., LLMService protocol). Test focus:
+- File type validation (FileHandler)
+- Summarization logic (TextSummarizer)
+- Core orchestration (CoreLogic)
+- LLMService contract via mock implementation
+No CLI tests, no file I/O integration tests, no system calls.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Protocol-Based Abstraction for External Dependencies
+The LLMService is defined as a protocol, enabling:
+- Mock implementations for testing without FoundationModels
+- Future swap of LLM providers without core logic changes
+- Testability of summarization logic independent of LLM availability
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Single Responsibility + Simplicity
+Each module has one clear responsibility:
+- **LLMService**: LLM text generation contract
+- **TextSummarizer**: Summarization orchestration (default/custom prompts)
+- **FileHandler**: File validation and reading
+- **CoreLogic**: Orchestrates file reading → summarization
+- **CLI (main.swift)**: Argument parsing, user I/O, error reporting
+Start simple (YAGNI); avoid over-engineering.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Technology Stack**:
+- Language: Swift 6.0+
+- Platform: macOS 14.0+
+- LLM Framework: FoundationModels (macOS built-in)
+- Testing: Swift Testing framework (native Swift 5.9+)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**File Support**: `.txt`, `.md`, `.markdown` only. Unsupported formats rejected with clear error messages.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Command-Line Interface**:
+- Required argument: `--file` (path to text file)
+- Optional argument: `--prompt` (custom system prompt)
+- Default prompt: professional summarization with bullet points for lists
+- Help: `--help` flag available
+- Error output: stderr for errors, stdout for results
+
+**Offline Guarantee**: No external API calls, no network dependencies, no cloud services. All operations use device-resident LLMs via FoundationModels.
+
+## Development Workflow
+
+1. **Feature Planning**: Documented in `/specs/[###-feature-name]/plan.md`
+2. **Test-First Development**: Tests written before implementation; mock LLMService for testing
+3. **Code Organization**: Business logic → ReadeoCore; CLI → readeo-cli executable
+4. **Documentation**: README kept up-to-date with usage, architecture, testing instructions
+5. **No Integration Tests**: Unit tests via Swift Testing framework; all external dependencies mocked
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Constitution Compliance**: All PRs and code changes must adhere to these principles. Non-compliance blocks merge.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Principle Enforcement**:
+- Local-only constraint checked in code review (no network calls)
+- Architecture separation verified via module dependencies
+- Test coverage verified for business logic
+- Protocol-based abstraction reviewed for flexibility
+
+**Amendment Process**:
+- Constitutional changes require documentation in commit message
+- Version bump: MAJOR (principle removal/redefinition), MINOR (principle addition), PATCH (clarification)
+- Last amended date updated in footer
+
+**References**:
+- Implementation Details: `IMPLEMENTATION.md`
+- Quick Reference: `QUICKSTART.md`
+- README: `README.md` (user-facing, kept up-to-date)
+
+---
+
+**Version**: 1.0.1 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07
