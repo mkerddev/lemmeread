@@ -17,6 +17,8 @@ public class FileHandler {
         }
     }
 
+    public init() {}
+
     public static func readFile(at path: String) throws -> String {
         let url = URL(fileURLWithPath: path)
         guard FileManager.default.fileExists(atPath: path) else {
@@ -51,12 +53,22 @@ public class FileHandler {
         }
         return fileType
     }
+
+    public func writeFile(at path: String, content: String) throws {
+        let url = URL(fileURLWithPath: path)
+        do {
+            try content.write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            throw FileHandlerError.writeFailed(error.localizedDescription)
+        }
+    }
 }
 
 public enum FileHandlerError: LocalizedError, Equatable {
     case fileNotFound(String)
     case unsupportedFileType(String)
     case readFailed(String)
+    case writeFailed(String)
     case fileTooLarge
     case emptyFile
 
@@ -68,6 +80,8 @@ public enum FileHandlerError: LocalizedError, Equatable {
             return "Unsupported file type: \(path). Supported types: .txt, .md, .markdown"
         case .readFailed(let message):
             return "Failed to read file: \(message)"
+        case .writeFailed(let message):
+            return "Failed to write file: \(message)"
         case .fileTooLarge:
             return "File exceeds 1MB limit"
         case .emptyFile:

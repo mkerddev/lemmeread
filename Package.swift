@@ -8,6 +8,7 @@ let package = Package(
     ],
     products: [
         .executable(name: "lemmeread-summary-cli", targets: ["lemmeread-summary-cli"]),
+        .executable(name: "lemmeread-download-cli", targets: ["lemmeread-download-cli"]),
         .library(name: "LemmereadCore", targets: ["LemmereadCore"]),
     ],
     dependencies: [],
@@ -16,6 +17,12 @@ let package = Package(
             name: "lemmeread-summary-cli",
             dependencies: ["LemmereadCore"],
             path: "Sources/lemmeread-summary-cli"
+        ),
+        .executableTarget(
+            name: "lemmeread-download-cli",
+            dependencies: ["LemmereadCore"],
+            path: "Sources/lemmeread-download-cli",
+            exclude: ["README.md"]
         ),
         .target(
             name: "LemmereadCore",
