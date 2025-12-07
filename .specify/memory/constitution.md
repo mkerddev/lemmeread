@@ -2,8 +2,17 @@
 
 ## Core Principles
 
-### I. Local-First & Offline-Only
-All processing, LLM inference, and text summarization happens locally on the user's machine using the macOS-native FoundationModels framework. No network calls, no cloud dependencies, no internet required. This is non-negotiable—every feature must respect the local-only constraint.
+### I. Local-First & Offline-Only (with Documented Exceptions)
+All processing, LLM inference, and text summarization happens locally on the user's machine using the macOS-native FoundationModels framework. **Default**: No network calls, no cloud dependencies, no internet required.
+
+**Exception Process**: Features requiring external APIs (e.g., YouTube transcript download) must:
+1. Document justification in feature spec (why local-only is infeasible)
+2. Be explicitly listed below in "Approved External API Features"
+3. Include fallback/offline behavior where possible
+4. Minimize network dependency scope (e.g., only for optional features)
+
+**Approved External API Features**:
+- `002-video-download`: YouTube transcript API (core functionality; no local transcript source viable)
 
 ### II. Clean Architecture: Separated Concerns
 The project maintains strict separation between CLI layer and business logic:
@@ -11,13 +20,19 @@ The project maintains strict separation between CLI layer and business logic:
 - **lemmeread-cli**: Thin CLI entry point for argument parsing and user interaction
 - Business logic must never depend on CLI infrastructure; CLI can be swapped without affecting core logic
 
-### III. Unit Tests Only—Business Logic Only (NON-NEGOTIABLE)
+### III. Unit Tests Only—Business Logic Only (with Integration Exception)
 Tests cover business logic exclusively, not integration, end-to-end, or UI layers. No external service mocks unless the service is part of core logic (e.g., LLMService protocol). Test focus:
 - File type validation (FileHandler)
 - Summarization logic (TextSummarizer)
 - Core orchestration (CoreLogic)
 - LLMService contract via mock implementation
-No CLI tests, no file I/O integration tests, no system calls.
+
+**Exception**: Features with external dependencies (listed in Principle I) MAY include:
+- Integration tests to validate subprocess/external API invocation
+- CLI argument parsing tests (to ensure correct invocation of external services)
+- End-to-end tests for happy-path scenarios
+
+**Restriction**: All mocked external services must use protocol-based abstractions (see Principle IV). Integration tests must not depend on external service availability.
 
 ### IV. Protocol-Based Abstraction for External Dependencies
 The LLMService is defined as a protocol, enabling:
@@ -83,4 +98,4 @@ Start simple (YAGNI); avoid over-engineering.
 
 ---
 
-**Version**: 1.0.1 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07
+**Version**: 1.1.0 | **Ratified**: 2025-12-07 | **Last Amended**: 2025-12-07 (Principle I & III amendments for external API features)

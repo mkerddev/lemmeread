@@ -72,15 +72,16 @@ struct LLMServiceTests {
         // Verify that MockLLMService conforms to LLMService protocol
         let service: LLMService = MockLLMService()
 
-        // If this compiles, the protocol contract is met
-        #expect(service is LLMService)
+        // If this compiles, the protocol contract is met - verify the service exists
+        #expect(service as? MockLLMService != nil)
     }
 
     @Test("LocalLLMService conforms to LLMService protocol")
     func testLocalServiceConformsToProtocol() {
         let service: LLMService = LocalLLMService()
 
-        #expect(service is LLMService)
+        // If this compiles, the protocol conformance is verified - verify the service exists
+        #expect(service as? LocalLLMService != nil)
     }
 
     @Test("LLMService protocol supports async throws")
@@ -89,15 +90,15 @@ struct LLMServiceTests {
 
         // Verify async/await and error handling work
         do {
-            let _ = try await mockService.generate(
+            let result = try await mockService.generate(
                 prompt: "Test",
                 systemPrompt: "Test"
             )
-            // Success case
-            #expect(true)
+            // Verify we got a response
+            #expect(!result.isEmpty)
         } catch {
             // Should not throw in this test
-            #expect(Bool(false), "Unexpected error thrown")
+            Issue.record("Unexpected error thrown: \(error)")
         }
     }
 
