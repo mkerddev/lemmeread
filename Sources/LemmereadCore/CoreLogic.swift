@@ -30,7 +30,7 @@ public struct CoreLogic {
 
     @discardableResult
     public func run() async throws -> String {
-        print("Readeo CLI running...")
+        print("Lemmeread CLI running...")
         let response = try await llmService.generate(
             prompt: "Hello, world!",
             systemPrompt: "You are a helpful assistant."

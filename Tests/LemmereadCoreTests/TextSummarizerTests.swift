@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ReadeoCore
+@testable import LemmereadCore
 
 @Suite("TextSummarizer Tests")
 struct TextSummarizerTests {

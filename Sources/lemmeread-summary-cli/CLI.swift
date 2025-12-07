@@ -1,11 +1,11 @@
 // The Swift Programming Language
 // https://docs.swift.org/swift-book
 
-import ReadeoCore
+import LemmereadCore
 import Foundation
 
 @main
-struct ReadeoCLI {
+struct LemmereadCLI {
     static func main() async {
         do {
             let arguments = CommandLine.arguments
@@ -72,10 +72,10 @@ struct ReadeoCLI {
 
     private static func printHelp() {
         let helpText = """
-        readeo-cli - A Swift CLI tool to summarize text files using local LLMs
+        lemmeread-cli - A Swift CLI tool to summarize text files using local LLMs
 
         USAGE:
-            readeo-cli --file <path> [--prompt <custom-prompt>]
+            lemmeread-cli --file <path> [--prompt <custom-prompt>]
 
         OPTIONS:
             --file, -f <path>              Path to the text file to summarize (required)
@@ -85,8 +85,8 @@ struct ReadeoCLI {
             --help, -h                    Show this help message
 
         EXAMPLES:
-            readeo-cli --file document.txt
-            readeo-cli -f article.md --prompt "Summarize in 2 paragraphs"
+            lemmeread-cli --file document.txt
+            lemmeread-cli -f article.md --prompt "Summarize in 2 paragraphs"
         """
         print(helpText)
     }

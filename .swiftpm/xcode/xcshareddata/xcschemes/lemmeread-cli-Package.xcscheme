@@ -15,9 +15,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ReadeoCore"
-               BuildableName = "ReadeoCore"
-               BlueprintName = "ReadeoCore"
+               BlueprintIdentifier = "LemmereadCore"
+               BuildableName = "LemmereadCore"
+               BlueprintName = "LemmereadCore"
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
@@ -29,9 +29,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "readeo-cli"
-               BuildableName = "readeo-cli"
-               BlueprintName = "readeo-cli"
+               BlueprintIdentifier = "lemmeread-cli"
+               BuildableName = "lemmeread-cli"
+               BlueprintName = "lemmeread-cli"
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
@@ -48,9 +48,9 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ReadeoCoreTests"
-               BuildableName = "ReadeoCoreTests"
-               BlueprintName = "ReadeoCoreTests"
+               BlueprintIdentifier = "LemmereadCoreTests"
+               BuildableName = "LemmereadCoreTests"
+               BlueprintName = "LemmereadCoreTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </TestableReference>
@@ -69,9 +69,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "readeo-cli"
-            BuildableName = "readeo-cli"
-            BlueprintName = "readeo-cli"
+            BlueprintIdentifier = "lemmeread-cli"
+            BuildableName = "lemmeread-cli"
+            BlueprintName = "lemmeread-cli"
             ReferencedContainer = "container:">
          </BuildableReference>
       </MacroExpansion>
@@ -85,9 +85,9 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "readeo-cli"
-            BuildableName = "readeo-cli"
-            BlueprintName = "readeo-cli"
+            BlueprintIdentifier = "lemmeread-cli"
+            BuildableName = "lemmeread-cli"
+            BlueprintName = "lemmeread-cli"
             ReferencedContainer = "container:">
          </BuildableReference>
       </MacroExpansion>

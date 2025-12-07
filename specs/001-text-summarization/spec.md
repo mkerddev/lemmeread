@@ -23,8 +23,8 @@ User has a text file (`.txt` or `.md`) they want summarized. They run the CLI to
 
 **Acceptance Scenarios**:
 
-1. **Given** a valid `.txt` file exists with readable content, **When** user runs `readeo-cli --file path/to/file.txt`, **Then** system outputs a concise summary to stdout
-2. **Given** a valid `.md` file exists with readable content, **When** user runs `readeo-cli --file path/to/file.md`, **Then** system outputs a concise summary to stdout
+1. **Given** a valid `.txt` file exists with readable content, **When** user runs `lemmeread-cli --file path/to/file.txt`, **Then** system outputs a concise summary to stdout
+2. **Given** a valid `.md` file exists with readable content, **When** user runs `lemmeread-cli --file path/to/file.md`, **Then** system outputs a concise summary to stdout
 3. **Given** text contains a list of items under a topic, **When** summarization completes, **Then** summary uses bullet points for that section
 4. **Given** a `.txt` file with multiple paragraphs, **When** summarization completes, **Then** summary preserves key facts and reduces length by at least 50%
 
@@ -40,7 +40,7 @@ User wants to summarize text using a custom system prompt instead of the default
 
 **Acceptance Scenarios**:
 
-1. **Given** a valid `.txt` file and a custom prompt string, **When** user runs `readeo-cli --file path/to/file.txt --prompt "Summarize in 3 bullet points"`, **Then** system outputs summary following the custom prompt instructions
+1. **Given** a valid `.txt` file and a custom prompt string, **When** user runs `lemmeread-cli --file path/to/file.txt --prompt "Summarize in 3 bullet points"`, **Then** system outputs summary following the custom prompt instructions
 2. **Given** user omits `--prompt` parameter, **When** system processes the file, **Then** default prompt is used instead
 3. **Given** a custom prompt is provided, **When** summarization completes, **Then** the custom prompt was sent to the LLM (testable via mock)
 
@@ -56,7 +56,7 @@ User accidentally tries to summarize a file of unsupported type (`.pdf`, `.docx`
 
 **Acceptance Scenarios**:
 
-1. **Given** a `.pdf` file path is provided, **When** user runs `readeo-cli --file path/to/file.pdf`, **Then** system outputs error to stderr: "Unsupported file type: .pdf. Supported types: .txt, .md, .markdown"
+1. **Given** a `.pdf` file path is provided, **When** user runs `lemmeread-cli --file path/to/file.pdf`, **Then** system outputs error to stderr: "Unsupported file type: .pdf. Supported types: .txt, .md, .markdown"
 2. **Given** a `.docx` file path is provided, **When** user runs the tool, **Then** error is displayed and exit code is non-zero
 3. **Given** user provides a path to a non-existent file, **When** user runs the tool, **Then** system outputs error to stderr: "File not found: path/to/file"
 
@@ -72,9 +72,9 @@ User forgets to provide the required `--file` argument or provides incomplete ar
 
 **Acceptance Scenarios**:
 
-1. **Given** user runs `readeo-cli` with no arguments, **When** command executes, **Then** error message indicates `--file` is required
-2. **Given** user runs `readeo-cli --help`, **When** command executes, **Then** usage information is displayed showing all options
-3. **Given** user provides `--file` without a value (e.g., `readeo-cli --file`), **When** command executes, **Then** error indicates argument requires a value
+1. **Given** user runs `lemmeread-cli` with no arguments, **When** command executes, **Then** error message indicates `--file` is required
+2. **Given** user runs `lemmeread-cli --help`, **When** command executes, **Then** usage information is displayed showing all options
+3. **Given** user provides `--file` without a value (e.g., `lemmeread-cli --file`), **When** command executes, **Then** error indicates argument requires a value
 
 ---
 

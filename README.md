@@ -1,4 +1,4 @@
-# readeo-cli
+# lemmeread-cli
 
 A Swift CLI tool to summarize text files using local LLMs via the macOS-native FoundationModels framework.
 
@@ -24,8 +24,8 @@ A Swift CLI tool to summarize text files using local LLMs via the macOS-native F
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/readeo-cli.git
-   cd readeo-cli
+   git clone https://github.com/yourusername/lemmeread-cli.git
+   cd lemmeread-cli
    ```
 
 2. Build the project:
@@ -35,7 +35,7 @@ A Swift CLI tool to summarize text files using local LLMs via the macOS-native F
 
 3. The executable is located at:
    ```
-   .build/release/readeo-cli
+   .build/release/lemmeread-cli
    ```
 
 ## Usage
@@ -45,8 +45,8 @@ A Swift CLI tool to summarize text files using local LLMs via the macOS-native F
 Summarize a text file with the default prompt:
 
 ```bash
-readeo-cli --file document.txt
-readeo-cli -f article.md
+lemmeread-cli --file document.txt
+lemmeread-cli -f article.md
 ```
 
 ### Custom Summarization Prompt
@@ -54,14 +54,14 @@ readeo-cli -f article.md
 Provide a custom system prompt for specific summarization styles:
 
 ```bash
-readeo-cli --file document.txt --prompt "Summarize in exactly 3 paragraphs"
-readeo-cli -f article.md -p "Extract only the main findings"
+lemmeread-cli --file document.txt --prompt "Summarize in exactly 3 paragraphs"
+lemmeread-cli -f article.md -p "Extract only the main findings"
 ```
 
 ### Help
 
 ```bash
-readeo-cli --help
+lemmeread-cli --help
 ```
 
 ## Default Summarization Prompt
@@ -94,13 +94,13 @@ All errors are output to `stderr` with non-zero exit codes.
 
 ## Project Structure
 
-- `Sources/readeo-cli`: CLI entry point and argument handling
-- `Sources/ReadeoCore`: Core business logic including:
+- `Sources/lemmeread-cli`: CLI entry point and argument handling
+- `Sources/LemmereadCore`: Core business logic including:
   - `CoreLogic.swift`: Main orchestration logic
   - `LLMService.swift`: LLM service protocol and local implementation
   - `TextSummarizer.swift`: Text summarization logic with default/custom prompts
   - `FileHandler.swift`: File validation and reading
-- `Tests/ReadeoCoreTests`: Unit tests for business logic
+- `Tests/LemmereadCoreTests`: Unit tests for business logic
 
 ## Testing
 
@@ -148,7 +148,7 @@ This is a Swift Package Manager project. Ensure you have Swift 6.0 or later inst
 
 ### Adding Tests
 
-All tests should be placed in `Tests/ReadeoCoreTests/` and follow the pattern:
+All tests should be placed in `Tests/LemmereadCoreTests/` and follow the pattern:
 - Mock external services
 - Test business logic in isolation
 - Use descriptive test names

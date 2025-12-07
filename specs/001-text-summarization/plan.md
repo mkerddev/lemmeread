@@ -21,7 +21,7 @@ Build a Swift CLI tool that summarizes text files using local LLMs via macOS Fou
 ## Constitution Alignment
 
 ✅ **Local-First & Offline-Only**: Zero network calls, FoundationModels local inference only
-✅ **Clean Architecture**: ReadeoCore library (business logic) + CLI layer separation
+✅ **Clean Architecture**: LemmereadCore library (business logic) + CLI layer separation
 ✅ **Unit Tests Only**: Mock LLMService, test business logic in isolation
 ✅ **Protocol-Based Abstraction**: LLMService protocol enables testing and future flexibility
 ✅ **Single Responsibility**: Each module has clear, focused purpose
@@ -49,7 +49,7 @@ Argument Parsing (main.swift) — CLI Layer
     ↓
 File Validation (FileHandler) ┐
     ↓                          |
-File Reading (FileHandler) ────┤ Business Logic (ReadeoCore)
+File Reading (FileHandler) ────┤ Business Logic (LemmereadCore)
     ↓                          |
 Core Orchestration (CoreLogic) ┤
     ↓                          |
@@ -135,22 +135,22 @@ Output (stdout/stderr)
 ## Architecture Overview
 
 ```
-readeo-cli/
+lemmeread-cli/
 ├── Sources/
-│   ├── readeo-cli/
+│   ├── lemmeread-cli/
 │   │   └── main.swift ..................... CLI entry point
 │   │       ├── Argument parsing
 │   │       ├── Error handling (stderr)
 │   │       └── Output formatting (stdout)
 │   │
-│   └── ReadeoCore/ ........................ Business Logic Library
+│   └── LemmereadCore/ ........................ Business Logic Library
 │       ├── LLMService.swift .............. Protocol + mock impl
 │       ├── FileHandler.swift ............. File validation & reading
 │       ├── TextSummarizer.swift .......... Summarization logic
 │       └── CoreLogic.swift ............... Main orchestration
 │
 └── Tests/
-    └── ReadeoCoreTests/
+    └── LemmereadCoreTests/
         ├── FileHandlerTests.swift
         ├── TextSummarizerTests.swift
         ├── CoreLogicTests.swift

@@ -2,27 +2,30 @@
 import PackageDescription
 
 let package = Package(
-    name: "readeo-cli",
+    name: "lemmeread-summary-cli",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "readeo-cli", targets: ["readeo-cli"]),
-        .library(name: "ReadeoCore", targets: ["ReadeoCore"]),
+        .executable(name: "lemmeread-summary-cli", targets: ["lemmeread-summary-cli"]),
+        .library(name: "LemmereadCore", targets: ["LemmereadCore"]),
     ],
     dependencies: [],
     targets: [
         .executableTarget(
-            name: "readeo-cli",
-            dependencies: ["ReadeoCore"]
+            name: "lemmeread-summary-cli",
+            dependencies: ["LemmereadCore"],
+            path: "Sources/lemmeread-summary-cli"
         ),
         .target(
-            name: "ReadeoCore",
-            dependencies: []
+            name: "LemmereadCore",
+            dependencies: [],
+            path: "Sources/LemmereadCore"
         ),
         .testTarget(
-            name: "ReadeoCoreTests",
-            dependencies: ["ReadeoCore"]
+            name: "LemmereadCoreTests",
+            dependencies: ["LemmereadCore"],
+            path: "Tests/LemmereadCoreTests"
         ),
     ]
 )

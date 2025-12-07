@@ -1,4 +1,4 @@
-# readeo-cli Constitution
+# lemmeread-cli Constitution
 
 ## Core Principles
 
@@ -7,8 +7,8 @@ All processing, LLM inference, and text summarization happens locally on the use
 
 ### II. Clean Architecture: Separated Concerns
 The project maintains strict separation between CLI layer and business logic:
-- **ReadeoCore**: Standalone library containing all business logic, testable in isolation
-- **readeo-cli**: Thin CLI entry point for argument parsing and user interaction
+- **LemmereadCore**: Standalone library containing all business logic, testable in isolation
+- **lemmeread-cli**: Thin CLI entry point for argument parsing and user interaction
 - Business logic must never depend on CLI infrastructure; CLI can be swapped without affecting core logic
 
 ### III. Unit Tests Only—Business Logic Only (NON-NEGOTIABLE)
@@ -31,7 +31,7 @@ Each module has one clear responsibility:
 - **TextSummarizer**: Summarization orchestration (default/custom prompts)
 - **FileHandler**: File validation and reading
 - **CoreLogic**: Orchestrates file reading → summarization
-- **CLI (main.swift)**: Argument parsing, user I/O, error reporting
+- **CLI (CLI.swift)**: Argument parsing, user I/O, error reporting
 Start simple (YAGNI); avoid over-engineering.
 
 ## Technical Constraints
@@ -57,7 +57,7 @@ Start simple (YAGNI); avoid over-engineering.
 
 1. **Feature Planning**: Documented in `/specs/[###-feature-name]/plan.md`
 2. **Test-First Development**: Tests written before implementation; mock LLMService for testing
-3. **Code Organization**: Business logic → ReadeoCore; CLI → readeo-cli executable
+3. **Code Organization**: Business logic → LemmereadCore; CLI → lemmeread-cli executable
 4. **Documentation**: README kept up-to-date with usage, architecture, testing instructions
 5. **No Integration Tests**: Unit tests via Swift Testing framework; all external dependencies mocked
 
