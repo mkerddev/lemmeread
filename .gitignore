@@ -14,3 +14,10 @@ Thumbs.db
 .vscode/
 .idea/
 .nvim/xcodebuild
+
+# REST API specific
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
