@@ -21,8 +21,7 @@ let package = Package(
         .executableTarget(
             name: "lemmeread-download-cli",
             dependencies: ["LemmereadCore"],
-            path: "Sources/lemmeread-download-cli",
-            exclude: ["README.md"]
+            path: "Sources/lemmeread-download-cli"
         ),
         .target(
             name: "LemmereadCore",
