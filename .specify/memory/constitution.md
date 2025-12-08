@@ -119,7 +119,7 @@ Start simple (YAGNI); avoid over-engineering. Shared logic belongs in LemmereadC
 
 **LLM Processing**:
 - **macOS (CLI & REST API)**: FoundationModels framework (local, device-resident)
-- *docs: amend constitution to v2.0.0 (monorepo restructure with REST API + iOS)*iOS App**: Delegates LLM inference to REST API (calls remote Core Logic via HTTP)
+- **iOS App**: Delegates LLM inference to REST API (calls remote Core Logic via HTTP)
 
 **File Support**: `.txt`, `.md`, `.markdown` only. Unsupported formats rejected with clear error messages.
 
