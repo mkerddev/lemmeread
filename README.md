@@ -1,18 +1,57 @@
-# lemmeread-cli
+# lemmeread
 
-A suite of Swift CLI tools for text processing: summarization and YouTube transcript downloading.
+A Swift monorepo for text processing and YouTube transcript management, featuring local LLM summarization, transcript downloading, and a REST API for multi-platform access.
 
 ## Overview
 
-lemmeread-cli provides two complementary tools:
-- **lemmeread-download-cli**: Download YouTube video transcripts using the youtube-transcript-api
-- **lemmeread-summary-cli**: Summarize text files using local LLMs via macOS-native FoundationModels
+lemmeread is organized as a monorepo with the following projects:
 
-Both tools share a common core library (`LemmereadCore`) with consistent error handling, validation, and testing patterns.
+1. **LemmereadCore**: Shared business logic library for summarization, file handling, and LLM integration (reused by CLI and REST API)
+2. **lemmeread-summary-cli**: macOS CLI for text summarization using local LLMs via FoundationModels
+3. **lemmeread-download-cli**: macOS CLI for downloading YouTube video transcripts
+4. **lemmeread-rest-api**: REST API server (Swift Hummingbird) providing multi-platform access to core functionality
 
-## Tools
+All projects follow clean architecture principles with comprehensive testing and consistent error handling.
 
-### 1. lemmeread-download-cli
+## Projects
+
+### 1. lemmeread-summary-cli
+
+Summarize text files using local LLMs via the macOS-native FoundationModels framework.
+
+**Features**:
+- **Local & Offline**: All text summarization happens locally on your machine without internet connectivity.
+- **FoundationModels Integration**: Leverages the macOS-native FoundationModels framework for efficient local LLM inference.
+- **File Support**: Accepts `.txt`, `.md`, and `.markdown` files (up to 1MB).
+- **Smart Compression**: Default prompt targets 25-30% of original length while preserving key facts.
+- **Customizable Prompts**: Optional custom system prompt for tailored summarization.
+
+#### Architecture
+
+- **CLI Layer** (`Sources/lemmeread-summary-cli/CLI.swift`): Handles argument parsing, user interaction, and output formatting
+- **Service Layer** (`Sources/LemmereadCore/TextSummarizer.swift`): Encapsulates summarization logic and prompt management
+- **Shared Components** (`LemmereadCore`): Provides file validation, LLM integration, and error handling
+
+#### Usage
+
+**Basic Summarization**:
+```bash
+lemmeread-summary-cli --file document.txt
+lemmeread-summary-cli -f article.md
+```
+
+**Custom Summarization Prompt**:
+```bash
+lemmeread-summary-cli --file document.txt --prompt "Summarize in exactly 3 paragraphs"
+lemmeread-summary-cli -f article.md -p "Extract only the main findings"
+```
+
+**Help**:
+```bash
+lemmeread-summary-cli --help
+```
+
+### 2. lemmeread-download-cli
 
 Download YouTube video transcripts using the youtube-transcript-api Python package.
 
@@ -70,40 +109,92 @@ lemmeread-download-cli "\-ib8tHqVKMc"
 lemmeread-download-cli --help
 ```
 
-### 2. lemmeread-summary-cli
+### 3. lemmeread-rest-api
 
-Summarize text files using local LLMs via the macOS-native FoundationModels framework.
+A lightweight REST API server (Swift Hummingbird) that provides multi-platform access to summarization and transcript downloading. The API orchestrates background jobs, manages state in SQLite, and integrates with the existing CLI tools.
 
 **Features**:
-- **Local & Offline**: All text summarization happens locally on your machine without internet connectivity.
-- **FoundationModels Integration**: Leverages the macOS-native FoundationModels framework for efficient local LLM inference.
-- **File Support**: Accepts `.txt`, `.md`, and `.markdown` files (up to 1MB).
-- **Smart Compression**: Default prompt targets 25-30% of original length while preserving key facts.
-- **Customizable Prompts**: Optional custom system prompt for tailored summarization.
+- **Job Queue Management**: Submit jobs via HTTP, monitor status, and retrieve results asynchronously
+- **Background Job Orchestration**: Coordinates transcript downloading and summarization workflows
+- **Persistent Storage**: SQLite database for job queue and transcript storage
+- **Error Tracking**: Comprehensive error logging and user-friendly error responses
+- **Platform-Agnostic**: Runs on macOS and Linux (x86_64 and ARM64)
 
 #### Architecture
 
-- **CLI Layer** (`Sources/lemmeread-summary-cli/CLI.swift`): Handles argument parsing, user interaction, and output formatting
-- **Service Layer** (`Sources/LemmereadCore/TextSummarizer.swift`): Encapsulates summarization logic and prompt management
-- **Shared Components** (`LemmereadCore`): Provides file validation, LLM integration, and error handling
+- **HTTP Layer** (`Sources/lemmeread-rest-api/Handlers/`): Request routing, validation, and response formatting
+- **Service Layer** (`Sources/lemmeread-rest-api/Services/`): Database operations, CLI invocation, background job orchestration
+- **Data Models** (`Sources/lemmeread-rest-api/Models/`): API response types and database entities
+- **Database** (`Sources/lemmeread-rest-api/Database/`): SQLite schema and migrations
+- **Core Integration** (`LemmereadCore`): Business logic reuse from summary-cli and download-cli
+
+#### Key Endpoints
+
+**POST /api/v1/summarize**
+- Submit a YouTube URL for transcript download and summarization
+- Returns: `{ task_id, status, created_at }`
+- Response time: <500ms (job queued, processing happens asynchronously)
+
+**GET /api/v1/jobs**
+- Retrieve all submitted jobs with status
+- Query parameters: `status` (optional), pagination support
+
+**GET /api/v1/jobs/{task_id}**
+- Get status and details for a specific job
+
+**GET /api/v1/transcripts**
+- Retrieve all completed transcripts
+
+**GET /api/v1/transcripts/{transcript_id}**
+- Get a specific completed transcript with summary
+
+**DELETE /api/v1/jobs/{task_id}**
+- Cancel or remove a job
+
+**DELETE /api/v1/transcripts/{transcript_id}**
+- Remove a transcript from storage
+
+#### Database Schema
+
+**queued_tasks**: Tracks job submissions and processing state
+- `task_id` (UUID, primary key)
+- `video_url` (original YouTube URL)
+- `video_id` (extracted video ID)
+- `status` (pending, downloading, summarizing, completed, failed)
+- `error_reason` (if status=failed)
+- `created_at`, `updated_at` (timestamps)
+
+**transcripts**: Stores downloaded and summarized content
+- `transcript_id` (UUID, primary key)
+- `task_id` (foreign key to queued_tasks)
+- `raw_transcript` (downloaded content)
+- `summary` (summarized content)
+- `created_at`
 
 #### Usage
 
-**Basic Summarization**:
+**Start the API server**:
 ```bash
-lemmeread-summary-cli --file document.txt
-lemmeread-summary-cli -f article.md
+swift run lemmeread-rest-api
 ```
 
-**Custom Summarization Prompt**:
+Server listens on `http://localhost:8080` by default.
+
+**Submit a job** (curl example):
 ```bash
-lemmeread-summary-cli --file document.txt --prompt "Summarize in exactly 3 paragraphs"
-lemmeread-summary-cli -f article.md -p "Extract only the main findings"
+curl -X POST http://localhost:8080/api/v1/summarize \
+  -H "Content-Type: application/json" \
+  -d '{"video_url": "https://www.youtube.com/watch?v=X1L1Hd3xfrU"}'
 ```
 
-**Help**:
+**Check job status**:
 ```bash
-lemmeread-summary-cli --help
+curl http://localhost:8080/api/v1/jobs/{task_id}
+```
+
+**Get completed transcript**:
+```bash
+curl http://localhost:8080/api/v1/transcripts/{transcript_id}
 ```
 
 ## Shared Architecture & Features
@@ -125,12 +216,13 @@ Located in `Sources/LemmereadCore/`, provides:
 ## System Requirements
 
 ### Global
-- macOS 14.0 or later
+- macOS 14.0 or later (for CLI tools and REST API on macOS)
+- Linux (Debian/Ubuntu) for REST API deployment
 - Swift 6.0 or later
 
 ### lemmeread-summary-cli
-- macOS 26.0 or later (for FoundationModels framework support)
-- Apple Silicon (M1/M2/M3 or later) for optimal performance
+- macOS 14.0 or later with FoundationModels framework
+- Apple Silicon (M1/M2/M3 or later) recommended for optimal performance
 
 **Note**: The tool will gracefully handle systems without FoundationModels by providing a clear error message.
 
@@ -138,25 +230,37 @@ Located in `Sources/LemmereadCore/`, provides:
 - Python 3 with virtual environment
 - youtube-transcript-api package (`pip install youtube-transcript-api`)
 
+### lemmeread-rest-api
+- macOS 14.0+ or Linux (x86_64/ARM64)
+- Both CLI tools must be available on system PATH
+- Database storage (SQLite, embedded)
+
 ## Installation & Setup
 
 ### Clone & Build
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/lemmeread-cli.git
-   cd lemmeread-cli
+   git clone https://github.com/mkerddev/lemmeread.git
+   cd lemmeread
    ```
 
-2. Build the project:
+2. Build all projects (or individual executables):
    ```bash
+   # Build all
    swift build -c release
+
+   # Build specific project
+   swift build -c release -product lemmeread-summary-cli
+   swift build -c release -product lemmeread-download-cli
+   swift build -c release -product lemmeread-rest-api
    ```
 
 3. The executables are located at:
    ```
    .build/release/lemmeread-summary-cli
    .build/release/lemmeread-download-cli
+   .build/release/lemmeread-rest-api
    ```
 
 ### lemmeread-download-cli Python Setup
@@ -167,6 +271,22 @@ python3 -m venv ~/python_envs
 source ~/python_envs/bin/activate
 pip install youtube-transcript-api
 ```
+
+### lemmeread-rest-api Configuration
+
+The API server requires both CLI tools to be accessible. Before running:
+
+1. Ensure `lemmeread-summary-cli` and `lemmeread-download-cli` are built and on PATH:
+   ```bash
+   export PATH="$PATH:$(pwd)/.build/release"
+   ```
+
+2. Optional: Configure API server settings (port, database location) via environment variables or configuration file
+
+3. Start the server:
+   ```bash
+   swift run lemmeread-rest-api
+   ```
 
 ## Default Summarization Prompt
 
@@ -217,42 +337,148 @@ All errors are output to `stderr` with non-zero exit codes.
 ```
 .
 ├── Package.swift                    # Swift package manifest
-├── README.md                        # This file - complete project documentation
+├── README.md                        # This file
+├── LICENSE.md                       # Project license
 ├── Sources/
-│   ├── lemmeread-summary-cli/       # Summarization CLI entry point
+│   ├── lemmeread-summary-cli/       # Text summarization CLI
 │   │   └── CLI.swift
-│   ├── lemmeread-download-cli/      # YouTube transcript CLI entry point
+│   ├── lemmeread-download-cli/      # YouTube transcript download CLI
 │   │   └── CLI.swift
+│   ├── lemmeread-rest-api/          # REST API server
+│   │   ├── main.swift
+│   │   ├── Models/
+│   │   │   ├── APIResponse.swift
+│   │   │   ├── QueuedTask.swift
+│   │   │   └── Transcript.swift
+│   │   ├── Handlers/
+│   │   │   ├── SummarizeHandler.swift
+│   │   │   ├── JobsHandler.swift
+│   │   │   ├── JobByIdHandler.swift
+│   │   │   ├── TranscriptsHandler.swift
+│   │   │   ├── TranscriptByIdHandler.swift
+│   │   │   ├── DeleteJobHandler.swift
+│   │   │   └── DeleteTranscriptHandler.swift
+│   │   ├── Services/
+│   │   │   ├── DatabaseService.swift
+│   │   │   ├── CLIService.swift
+│   │   │   ├── CLIServiceImpl.swift
+│   │   │   ├── BackgroundJobOrchestrator.swift
+│   │   │   └── VideoIDExtractor.swift
+│   │   └── Database/
+│   │       ├── schema.sql
+│   │       └── Migrations.swift
 │   └── LemmereadCore/               # Shared core library
-│       ├── CoreLogic.swift          # Main orchestration for summarization
-│       ├── FileHandler.swift        # File validation and I/O
-│       ├── LLMService.swift         # LLM protocol and implementation
-│       ├── TextSummarizer.swift     # Summarization logic
-│       └── YouTubeTranscriptFetcher.swift  # YouTube API integration
-└── Tests/
-    ├── fixtures/                    # Test data files
-    └── LemmereadCoreTests/          # Unit tests for core library
-        ├── CoreLogicTests.swift
-        ├── FileHandlerTests.swift
-        ├── LLMServiceTests.swift
-        ├── TextSummarizerTests.swift
-        └── YouTubeTranscriptFetcherTests.swift
+│       ├── CoreLogic.swift
+│       ├── FileHandler.swift
+│       ├── LLMService.swift
+│       ├── TextSummarizer.swift
+│       └── YouTubeTranscriptFetcher.swift
+├── Tests/
+│   ├── fixtures/                    # Test data files
+│   │   ├── test-sample.md
+│   │   ├── test-sample.txt
+│   │   └── test-short.txt
+│   ├── LemmereadCoreTests/          # Unit tests for core library
+│   │   ├── CoreLogicTests.swift
+│   │   ├── FileHandlerTests.swift
+│   │   ├── LLMServiceTests.swift
+│   │   ├── TextSummarizerTests.swift
+│   │   └── YouTubeTranscriptFetcherTests.swift
+│   └── lemmeread-rest-apiTests/     # Integration tests for REST API
+│       ├── SummarizeHandlerTests.swift
+│       ├── JobsHandlerTests.swift
+│       ├── JobByIdHandlerTests.swift
+│       ├── TranscriptsHandlerTests.swift
+│       ├── TranscriptByIdHandlerTests.swift
+│       ├── VideoIDExtractorTests.swift
+│       ├── CLIServiceTests.swift
+│       ├── DatabaseServiceTests.swift
+│       └── BackgroundJobOrchestratorTests.swift
+└── specs/
+    ├── 001-text-summarization/      # Summarization feature spec & docs
+    ├── 002-video-download/          # Download feature spec & docs
+    └── 003-rest-api/                # REST API feature spec & docs
 ```
 
 ## Dependencies
 
-- **FoundationModels**: (macOS built-in) Used for local LLM inference in lemmeread-summary-cli
-- **Swift Testing**: (native to Swift 5.9+) Used for unit test framework
+### Swift Packages
+- **Hummingbird**: HTTP server framework for REST API (v2.0.0+)
+- **GRDB**: SQLite database library for REST API (v6.0.0+)
+- **Swift Testing**: Native Swift unit test framework (built-in, Swift 5.9+)
+
+### External
+- **FoundationModels**: macOS built-in framework for local LLM inference
+- **Python 3**: For YouTube transcript API (via subprocess in download-cli)
 
 ## Development
 
+### Running Tests
+
+Run all tests:
+```bash
+swift test
+```
+
+Run tests for a specific target:
+```bash
+swift test --filter LemmereadCoreTests
+swift test --filter lemmeread-rest-apiTests
+```
+
 ### Adding Tests
 
-All tests should be placed in `Tests/LemmereadCoreTests/` and follow the pattern:
-- Mock external services
+All tests should follow these patterns:
+- Mock external services using protocol-based abstractions
 - Test business logic in isolation
 - Use descriptive test names
 - Follow Swift Testing conventions
+
+### Architecture & Design Principles
+
+The lemmeread project adheres to the **lemmeread Monorepo Constitution** (see `.specify/memory/constitution.md`). Key principles:
+
+1. **Local-First & Offline-Only**: All processing happens locally on the user's device. YouTube transcript API is the only approved external dependency (core functionality has no local alternative).
+
+2. **Clean Architecture: Multi-Project Separation**:
+   - **LemmereadCore**: Platform-agnostic business logic (testable, reusable)
+   - **CLI Projects**: Thin entry points for argument parsing and I/O
+   - **REST API**: HTTP contract wrapper around LemmereadCore logic
+   - **iOS App**: UI/UX layer consuming REST API (not in this monorepo)
+
+3. **Protocol-Based Abstraction**: External dependencies (LLMService, file I/O, CLI subprocess calls) are defined as protocols, enabling:
+   - Easy mocking for testing
+   - Future swappable implementations
+   - Platform-agnostic core library
+
+4. **Unit Tests Only—Business Logic Only**: Tests cover business logic exclusively. External service calls are mocked. Integration tests validate API endpoints and CLI invocation.
+
+5. **Single Responsibility**: Each module has one clear purpose; shared logic belongs in LemmereadCore.
+
+For more details, see the constitution and feature specifications in `specs/`.
+
+## Feature Documentation
+
+Each feature is documented in its own directory under `specs/`:
+
+- **`specs/001-text-summarization/`**: Text file summarization using local LLMs
+  - `plan.md`: Implementation plan and architecture
+  - `spec.md`: Feature specification
+  - `tasks.md`: Task breakdown for implementation
+  - `checklists/requirements.md`: Acceptance criteria
+
+- **`specs/002-video-download/`**: YouTube transcript downloading
+  - `plan.md`: Implementation plan
+  - `spec.md`: Feature specification
+  - `quickstart.md`: Quick reference guide
+  - `tasks.md`: Task breakdown
+
+- **`specs/003-rest-api/`**: REST API server for multi-platform access
+  - `plan.md`: Implementation plan and architecture
+  - `spec.md`: Feature specification
+  - `data-model.md`: Database schema and relationships
+  - `contracts/`: HTTP endpoint contracts and test requirements
+  - `tasks.md`: Task breakdown
 
 ## License
 
