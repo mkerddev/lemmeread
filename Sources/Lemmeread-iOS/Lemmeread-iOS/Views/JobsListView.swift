@@ -4,6 +4,7 @@ import SwiftUI
 struct JobsListView: View {
     @StateObject private var viewModel: JobsListViewModel
     @State private var selectedSortOption: JobsListViewModel.SortOption = .newest
+    @Environment(\.scenePhase) var scenePhase
 
     init(viewModel: JobsListViewModel) {
         _viewModel = StateObject(wrappedValue: viewModel)
@@ -43,6 +44,24 @@ struct JobsListView: View {
 #endif
             .task {
                 await viewModel.loadJobs()
+                // Start polling with default interval
+                let pollingInterval = UserDefaults.standard.integer(forKey: "pollingInterval")
+                let interval = pollingInterval > 0 ? pollingInterval : 5
+                viewModel.startPolling(interval: interval)
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active {
+                    // Resume polling when app returns to foreground
+                    let pollingInterval = UserDefaults.standard.integer(forKey: "pollingInterval")
+                    let interval = pollingInterval > 0 ? pollingInterval : 5
+                    viewModel.startPolling(interval: interval)
+                } else if newPhase == .background {
+                    // Pause polling when app goes to background
+                    viewModel.stopPolling()
+                }
+            }
+            .onDisappear {
+                viewModel.stopPolling()
             }
         }
     }

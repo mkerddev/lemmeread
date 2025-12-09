@@ -9,7 +9,7 @@ struct ShareSheetHandler {
         guard url.isValidYouTubeURL else { return nil }
         return url
     }
-    
+
     /// Extracts YouTube URL from shared text content
     /// - Parameter text: The incoming text from share sheet
     /// - Returns: YouTube URL if valid YouTube URL found in text, nil otherwise
@@ -17,20 +17,20 @@ struct ShareSheetHandler {
         guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else {
             return nil
         }
-        
+
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
-        
+
         let matches = detector.matches(in: text, range: range)
-        
+
         for match in matches {
             if let url = match.url, url.isValidYouTubeURL {
                 return url
             }
         }
-        
+
         return nil
     }
-    
+
     /// Validates if the URL is a YouTube URL
     /// - Parameter url: URL to validate
     /// - Returns: true if valid YouTube URL, false otherwise

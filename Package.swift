@@ -54,16 +54,5 @@ let package = Package(
             dependencies: ["lemmeread-rest-api"],
             path: "Tests/lemmeread-rest-apiTests"
         ),
-        .target(
-            name: "Lemmeread-iOS",
-            dependencies: [],
-            path: "Sources/Lemmeread-iOS",
-            swiftSettings: [.unsafeFlags(["-parse-as-library"])]
-        ),
-        .testTarget(
-            name: "Lemmeread-iOSTests",
-            dependencies: ["Lemmeread-iOS"],
-            path: "Tests/Lemmeread-iOSTests"
-        ),
     ]
 )

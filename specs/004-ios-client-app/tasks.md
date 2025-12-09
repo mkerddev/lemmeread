@@ -96,13 +96,13 @@ This document breaks down the feature specification and implementation plan into
 
 ### US4: REST API Communication (P1)
 
-- [ ] T042 [US4] Implement all required endpoints in APIClient: POST `/api/v1/summarize`, GET `/api/v1/jobs`, GET `/api/v1/jobs/{id}`, DELETE `/api/v1/jobs/{id}`, GET `/api/v1/transcripts/{id}`
-- [ ] T043 [US4] Implement error handling for network failures (no internet, timeout) with user-friendly messages ("Check your connection")
-- [ ] T044 [US4] Implement error handling for API errors (5xx responses) with user message ("Server error, try again later")
-- [ ] T045 [US4] Implement error handling for invalid URL errors (non-YouTube URLs) with user message ("URL is not a valid YouTube link")
-- [ ] T046 [US4] Implement HTTP status code validation and JSON response parsing with proper error messages
-- [ ] T047 [US4] Create integration test validating API request/response format matches contracts in `specs/004-ios-client-app/contracts/`
-- [ ] T048 [US4] Create `Tests/Lemmeread-iOSTests/Mocks/` with mock JSON responses for all API endpoints for offline testing
+- [x] T042 [US4] Implement all required endpoints in APIClient: POST `/api/v1/summarize`, GET `/api/v1/jobs`, GET `/api/v1/jobs/{id}`, DELETE `/api/v1/jobs/{id}`, GET `/api/v1/transcripts/{id}`
+- [x] T043 [US4] Implement error handling for network failures (no internet, timeout) with user-friendly messages ("Check your connection")
+- [x] T044 [US4] Implement error handling for API errors (5xx responses) with user message ("Server error, try again later")
+- [x] T045 [US4] Implement error handling for invalid URL errors (non-YouTube URLs) with user message ("URL is not a valid YouTube link")
+- [x] T046 [US4] Implement HTTP status code validation and JSON response parsing with proper error messages
+- [x] T047 [US4] Create integration test validating API request/response format matches contracts in `specs/004-ios-client-app/contracts/`
+- [x] T048 [US4] Create `Tests/Lemmeread-iOSTests/Mocks/` with mock JSON responses for all API endpoints for offline testing
 
 **US4 Test Criteria**: Mock API client used in all tests → Real API client can be swapped in → All endpoints accessible and return expected JSON format
 
@@ -112,10 +112,10 @@ This document breaks down the feature specification and implementation plan into
 
 ### US5: Navigate Between Views (P2)
 
-- [ ] T049 [US5] Create `Sources/Lemmeread-iOS/ContentView.swift` with tab bar navigation (Jobs tab, Settings tab)
-- [ ] T050 [US5] Implement navigation stack: Jobs list → Job detail → Transcript reader with back button
-- [ ] T051 [US5] Create `Sources/Lemmeread-iOS/Views/SettingsView.swift` for polling interval configuration
-- [ ] T052 [US5] Implement state preservation: maintain scroll position and selected job when navigating back
+- [x] T049 [US5] Create `Sources/Lemmeread-iOS/ContentView.swift` with tab bar navigation (Jobs tab, Settings tab)
+- [x] T050 [US5] Implement navigation stack: Jobs list → Job detail → Transcript reader with back button
+- [x] T051 [US5] Create `Sources/Lemmeread-iOS/Views/SettingsView.swift` for polling interval configuration
+- [x] T052 [US5] Implement state preservation: maintain scroll position and selected job when navigating back
 
 **US5 Test Criteria**: User navigates Jobs → Detail → Reader → back to Jobs → scroll position maintained
 
@@ -123,12 +123,12 @@ This document breaks down the feature specification and implementation plan into
 
 ### US6: Display Job Status and Progress (P2)
 
-- [ ] T053 [US6] Implement periodic job status polling in `JobsListViewModel` with configurable interval (default 5s, range 3-10s)
-- [ ] T054 [US6] Create `Sources/Lemmeread-iOS/Services/PollingService.swift` to manage periodic refresh with timer management and lifecycle
-- [ ] T055 [US6] Update JobsListView to refresh job statuses every polling interval when app is in foreground
-- [ ] T056 [US6] Display job status visually (Pending, Processing, Completed, Failed) with appropriate indicators
-- [ ] T057 [US6] Update `SettingsViewModel.swift` to manage polling interval preference stored in UserDefaults
-- [ ] T058 [US6] Create `Tests/Lemmeread-iOSTests/PollingServiceTests.swift` testing timer behavior and refresh cycles
+- [x] T053 [US6] Implement periodic job status polling in `JobsListViewModel` with configurable interval (default 5s, range 3-10s)
+- [x] T054 [US6] Create `Sources/Lemmeread-iOS/Services/PollingService.swift` to manage periodic refresh with timer management and lifecycle
+- [x] T055 [US6] Update JobsListView to refresh job statuses every polling interval when app is in foreground
+- [x] T056 [US6] Display job status visually (Pending, Processing, Completed, Failed) with appropriate indicators
+- [x] T057 [US6] Update `SettingsViewModel.swift` to manage polling interval preference stored in UserDefaults
+- [x] T058 [US6] Create `Tests/Lemmeread-iOSTests/PollingServiceTests.swift` testing timer behavior and refresh cycles
 
 **US6 Test Criteria**: Jobs list refreshes status every 5 seconds when app open → User can adjust interval in Settings → Status updates display in real-time
 
@@ -138,12 +138,12 @@ This document breaks down the feature specification and implementation plan into
 
 ### Offline State & Error Recovery
 
-- [ ] T059 Create `Sources/Lemmeread-iOS/Views/OfflineBannerView.swift` showing offline state at top of app when no network
-- [ ] T060 Implement offline detection via NetworkMonitor in AppViewModel, display banner when offline
-- [ ] T061 Disable share sheet action when offline; show toast message explaining requirement
-- [ ] T062 Implement "Retry" button on failed jobs that moves job back to Pending state via retry API call or local state reset
-- [ ] T063 Create `Sources/Lemmeread-iOS/ViewModels/AppViewModel.swift` managing global app state (online/offline, error notifications)
-- [ ] T064 Create error recovery flow: transient errors (network) show retry option; permanent errors (invalid URL) show clear explanation
+- [x] T059 Create `Sources/Lemmeread-iOS/Views/OfflineBannerView.swift` showing offline state at top of app when no network
+- [x] T060 Implement offline detection via NetworkMonitor in AppViewModel, display banner when offline
+- [x] T061 Disable share sheet action when offline; show toast message explaining requirement
+- [x] T062 Implement "Retry" button on failed jobs that moves job back to Pending state via retry API call or local state reset
+- [x] T063 Create `Sources/Lemmeread-iOS/ViewModels/AppViewModel.swift` managing global app state (online/offline, error notifications)
+- [x] T064 Create error recovery flow: transient errors (network) show retry option; permanent errors (invalid URL) show clear explanation
 
 **Phase 4 Test Criteria**: App detects offline state → Banner appears → Share disabled → User can retry failed jobs → Network restored → App resumes normal operation
 

@@ -7,15 +7,15 @@ import UIKit
 struct TranscriptReaderView: View {
     let transcript: Transcript
     let summary: Summary
-    
+
     @State private var selectedTab: ContentTab = .transcript
     @State private var showingShareSheet = false
-    
+
     enum ContentTab: String, CaseIterable {
         case transcript = "Transcript"
         case summary = "Summary"
     }
-    
+
     var body: some View {
         VStack(spacing: 0) {
             // Segmented control for tab switching
@@ -26,7 +26,7 @@ struct TranscriptReaderView: View {
             }
             .pickerStyle(.segmented)
             .padding()
-            
+
             // Content area
             ScrollView {
                 Text(selectedTab == .transcript ? transcript.text : summary.text)
@@ -50,9 +50,9 @@ struct TranscriptReaderView: View {
         }
 #endif
     }
-    
+
     // MARK: - Helper Views
-    
+
     private var shareButton: some View {
         Button {
             showingShareSheet = true
@@ -60,7 +60,7 @@ struct TranscriptReaderView: View {
             Image(systemName: "square.and.arrow.up")
         }
     }
-    
+
     private func shareContent() -> String {
         selectedTab == .transcript ? transcript.text : summary.text
     }
@@ -70,12 +70,12 @@ struct TranscriptReaderView: View {
 /// Share sheet for iOS
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]
-    
+
     func makeUIViewController(context: Context) -> UIActivityViewController {
         let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
         return controller
     }
-    
+
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {
         // No update needed
     }

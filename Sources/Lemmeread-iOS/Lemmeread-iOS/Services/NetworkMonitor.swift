@@ -1,5 +1,6 @@
 import Foundation
 import Network
+import Combine
 
 /// Monitors network connectivity status using NWPathMonitor
 @MainActor
@@ -9,6 +10,7 @@ class NetworkMonitor: ObservableObject {
 
     private let monitor = NWPathMonitor()
     private let queue = DispatchQueue.global(qos: .background)
+    private var isMonitoring = false
 
     init() {
         startMonitoring()
@@ -22,7 +24,10 @@ class NetworkMonitor: ObservableObject {
     // MARK: - Public Methods
 
     /// Start monitoring network status
-    private func startMonitoring() {
+    func startMonitoring() {
+        guard !isMonitoring else { return }
+        isMonitoring = true
+
         monitor.pathUpdateHandler = { [weak self] path in
             DispatchQueue.main.async { [weak self] in
                 self?.updateStatus(path)
@@ -32,7 +37,9 @@ class NetworkMonitor: ObservableObject {
     }
 
     /// Stop monitoring network status
-    private func stopMonitoring() {
+    func stopMonitoring() {
+        guard isMonitoring else { return }
+        isMonitoring = false
         monitor.cancel()
     }
 

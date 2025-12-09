@@ -36,7 +36,7 @@ extension URL {
                     return videoID
                 }
             }
-            
+
             // Check for query parameter format
             if let queryItems = URLComponents(url: self, resolvingAgainstBaseURL: false)?.queryItems {
                 return queryItems.first(where: { $0.name == "v" })?.value
