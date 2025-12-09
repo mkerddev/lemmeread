@@ -29,6 +29,15 @@ extension URL {
     var youtubeVideoID: String? {
         // Pattern 1: youtube.com/watch?v=VIDEO_ID
         if self.host?.contains("youtube.com") ?? false {
+            // Check for /embed/ format first
+            if self.pathComponents.contains("embed"), self.pathComponents.count >= 3 {
+                let videoID = self.pathComponents[2]
+                if !videoID.isEmpty && videoID != "/" {
+                    return videoID
+                }
+            }
+            
+            // Check for query parameter format
             if let queryItems = URLComponents(url: self, resolvingAgainstBaseURL: false)?.queryItems {
                 return queryItems.first(where: { $0.name == "v" })?.value
             }

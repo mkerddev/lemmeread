@@ -53,11 +53,11 @@ This document breaks down the feature specification and implementation plan into
 
 ### US1: Share YouTube URL from External App (P1)
 
-- [ ] T020 [US1] Create `Sources/Lemmeread-iOS/Services/ShareSheetHandler.swift` to extract YouTube URL from incoming share action
-- [ ] T021 [US1] Implement share intent handler in `Lemmeread_iOSApp.swift` to process incoming URLs via UIActivityViewController (iOS 15) and App Intent (iOS 16+)
-- [ ] T022 [US1] Create `Tests/Lemmeread-iOSTests/ShareSheetHandlerTests.swift` with tests for URL extraction, validation, and edge cases (non-YouTube URLs, invalid formats)
-- [ ] T023 [US1] Implement POST to `/api/v1/summarize` in APIClient with request body (URL) and response handling
-- [ ] T024 [US1] Create `Tests/Lemmeread-iOSTests/URLExtensionTests.swift` with tests for YouTube URL validation
+- [x] T020 [US1] Create `Sources/Lemmeread-iOS/Services/ShareSheetHandler.swift` to extract YouTube URL from incoming share action
+- [x] T021 [US1] Implement share intent handler in `Lemmeread_iOSApp.swift` to process incoming URLs via UIActivityViewController (iOS 15) and App Intent (iOS 16+)
+- [x] T022 [US1] Create `Tests/Lemmeread-iOSTests/ShareSheetHandlerTests.swift` with tests for URL extraction, validation, and edge cases (non-YouTube URLs, invalid formats)
+- [x] T023 [US1] Implement POST to `/api/v1/summarize` in APIClient with request body (URL) and response handling
+- [x] T024 [US1] Create `Tests/Lemmeread-iOSTests/URLExtensionTests.swift` with tests for YouTube URL validation
 
 **US1 Test Criteria**: Share sheet receives YouTube URL → URLSession POST to `/api/v1/summarize` succeeds → Job appears in Jobs list with status "Pending"
 
@@ -65,14 +65,14 @@ This document breaks down the feature specification and implementation plan into
 
 ### US2: View and Manage Jobs (P1)
 
-- [ ] T025 [US2] Create `Sources/Lemmeread-iOS/Services/JobService.swift` with methods to fetch all jobs, fetch single job, delete job from `/api/v1/jobs`
-- [ ] T026 [US2] Create `Sources/Lemmeread-iOS/ViewModels/JobsListViewModel.swift` with job list state, sorting, filtering, and delete logic
-- [ ] T027 [US2] Create `Sources/Lemmeread-iOS/Views/JobsListView.swift` SwiftUI view displaying list of jobs with status, timestamp, and action buttons
-- [ ] T028 [US2] Implement empty state in JobsListView ("No jobs yet. Share a YouTube URL to get started") when jobs list is empty
-- [ ] T029 [US2] Implement loading state in JobsListView (spinner with "Fetching jobs...") while jobs are being fetched
-- [ ] T030 [US2] Implement job deletion: swipe-to-delete or delete button calls `DELETE /api/v1/jobs/{id}` and removes job from list
-- [ ] T031 [US2] Create `Tests/Lemmeread-iOSTests/JobServiceTests.swift` testing job fetching, deletion, state transitions
-- [ ] T032 [US2] Create `Tests/Lemmeread-iOSTests/JobsListViewModelTests.swift` testing list state management, filtering, deletion
+- [x] T025 [US2] Create `Sources/Lemmeread-iOS/Services/JobService.swift` with methods to fetch all jobs, fetch single job, delete job from `/api/v1/jobs`
+- [x] T026 [US2] Create `Sources/Lemmeread-iOS/ViewModels/JobsListViewModel.swift` with job list state, sorting, filtering, and delete logic
+- [x] T027 [US2] Create `Sources/Lemmeread-iOS/Views/JobsListView.swift` SwiftUI view displaying list of jobs with status, timestamp, and action buttons
+- [x] T028 [US2] Implement empty state in JobsListView ("No jobs yet. Share a YouTube URL to get started") when jobs list is empty
+- [x] T029 [US2] Implement loading state in JobsListView (spinner with "Fetching jobs...") while jobs are being fetched
+- [x] T030 [US2] Implement job deletion: swipe-to-delete or delete button calls `DELETE /api/v1/jobs/{id}` and removes job from list
+- [x] T031 [US2] Create `Tests/Lemmeread-iOSTests/JobServiceTests.swift` testing job fetching, deletion, state transitions
+- [x] T032 [US2] Create `Tests/Lemmeread-iOSTests/JobsListViewModelTests.swift` testing list state management, filtering, deletion
 
 **US2 Test Criteria**: App fetches jobs from API → Jobs list displays all jobs with status and timestamp → Delete action removes job from list and from API
 
@@ -80,15 +80,15 @@ This document breaks down the feature specification and implementation plan into
 
 ### US3: View and Read Transcripts (P1)
 
-- [ ] T033 [US3] Create `Sources/Lemmeread-iOS/Services/TranscriptService.swift` with method to fetch transcript from `/api/v1/transcripts/{id}`
-- [ ] T034 [US3] Create `Sources/Lemmeread-iOS/ViewModels/JobDetailViewModel.swift` managing transcript and summary state, loading, error handling
-- [ ] T035 [US3] Create `Sources/Lemmeread-iOS/Views/JobDetailView.swift` showing job details and navigating to transcript reader
-- [ ] T036 [US3] Create `Sources/Lemmeread-iOS/Views/TranscriptReaderView.swift` SwiftUI view with tabbed/segmented control switching between transcript and summary
-- [ ] T037 [US3] Implement readable font sizes in TranscriptReaderView (minimum 14pt body text, responsive to Dynamic Type accessibility settings)
-- [ ] T038 [US3] Implement smooth scrolling in transcript reader without lag or layout shifts
-- [ ] T039 [US3] Implement share action in TranscriptReaderView to export transcript/summary to Notes, Mail, or copy to clipboard
-- [ ] T040 [US3] Create `Tests/Lemmeread-iOSTests/TranscriptServiceTests.swift` testing transcript fetching and error handling
-- [ ] T041 [US3] Create `Tests/Lemmeread-iOSTests/JobDetailViewModelTests.swift` testing state management, transcript loading
+- [x] T033 [US3] Create `Sources/Lemmeread-iOS/Services/TranscriptService.swift` with method to fetch transcript from `/api/v1/transcripts/{id}`
+- [x] T034 [US3] Create `Sources/Lemmeread-iOS/ViewModels/JobDetailViewModel.swift` managing transcript and summary state, loading, error handling
+- [x] T035 [US3] Create `Sources/Lemmeread-iOS/Views/JobDetailView.swift` showing job details and navigating to transcript reader
+- [x] T036 [US3] Create `Sources/Lemmeread-iOS/Views/TranscriptReaderView.swift` SwiftUI view with tabbed/segmented control switching between transcript and summary
+- [x] T037 [US3] Implement readable font sizes in TranscriptReaderView (minimum 14pt body text, responsive to Dynamic Type accessibility settings)
+- [x] T038 [US3] Implement smooth scrolling in transcript reader without lag or layout shifts
+- [x] T039 [US3] Implement share action in TranscriptReaderView to export transcript/summary to Notes, Mail, or copy to clipboard
+- [x] T040 [US3] Create `Tests/Lemmeread-iOSTests/TranscriptServiceTests.swift` testing transcript fetching and error handling
+- [x] T041 [US3] Create `Tests/Lemmeread-iOSTests/JobDetailViewModelTests.swift` testing state management, transcript loading
 
 **US3 Test Criteria**: User taps job in Jobs list → JobDetailView loads → User taps "Read" → TranscriptReaderView displays transcript and summary within 2 seconds → Scrolling is smooth → Share action exports content
 

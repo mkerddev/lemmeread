@@ -58,7 +58,7 @@ let package = Package(
             name: "Lemmeread-iOS",
             dependencies: [],
             path: "Sources/Lemmeread-iOS",
-            publicHeadersPath: "."
+            swiftSettings: [.unsafeFlags(["-parse-as-library"])]
         ),
         .testTarget(
             name: "Lemmeread-iOSTests",

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Protocol defining network operations for API communication
-protocol APIClient {
+protocol APIClient: Sendable {
     /// Perform a GET request and decode the response
     func get<T: Decodable>(_ endpoint: String) async throws -> T
 
@@ -30,4 +30,4 @@ extension APIClient {
 }
 
 /// Empty response body for endpoints that return no content or whose response we ignore
-struct EmptyResponse: Decodable {}
+struct EmptyResponse: Codable {}

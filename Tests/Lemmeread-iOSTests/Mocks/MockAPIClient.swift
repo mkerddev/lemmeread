@@ -2,11 +2,13 @@ import Foundation
 @testable import Lemmeread_iOS
 
 /// Mock implementation of APIClient for testing without real network calls
-class MockAPIClient: APIClient {
+class MockAPIClient: APIClient, @unchecked Sendable {
     var mockResponses: [String: MockResponse] = [:]
     var mockError: APIError?
     var lastRequestEndpoint: String?
     var requestCount: [String: Int] = [:]
+    var shouldFail: Bool = false
+    var deleteCalled: Bool = false
 
     struct MockResponse {
         let data: Data
@@ -40,6 +42,10 @@ class MockAPIClient: APIClient {
 
     func get<T: Decodable>(_ endpoint: String) async throws -> T {
         recordRequest(endpoint)
+
+        if shouldFail {
+            throw APIError.networkFailure("Mock network failure")
+        }
 
         if let error = mockError {
             mockError = nil
@@ -108,6 +114,11 @@ class MockAPIClient: APIClient {
 
     func delete(_ endpoint: String) async throws {
         recordRequest(endpoint)
+        deleteCalled = true
+
+        if shouldFail {
+            throw APIError.networkFailure("Mock network failure")
+        }
 
         if let error = mockError {
             mockError = nil
