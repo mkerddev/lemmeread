@@ -18,34 +18,34 @@ This document breaks down the feature specification and implementation plan into
 
 ### Project Initialization
 
-- [ ] T001 Create Lemmeread-iOS app project structure in `Sources/Lemmeread-iOS/` with SwiftUI template
-- [ ] T002 [P] Create Lemmeread-iOSTests test target with Swift Testing framework in `Tests/Lemmeread-iOSTests/`
-- [ ] T003 Update `Package.swift` to define iOS app target and test target dependencies
-- [ ] T004 Create `.specify/docs/004-ios-client-app/data-model.md` documenting all Swift models matching API responses
-- [ ] T005 [P] Create `.specify/docs/004-ios-client-app/research.md` documenting share sheet patterns, network architecture, and technology choices
-- [ ] T006 [P] Create `.specify/docs/004-ios-client-app/quickstart.md` with developer environment setup instructions
-- [ ] T007 [P] Create `specs/004-ios-client-app/contracts/` directory with API endpoint specifications (4 files minimum)
+- [x] T001 Create Lemmeread-iOS app project structure in `Sources/Lemmeread-iOS/` with SwiftUI template
+- [x] T002 [P] Create Lemmeread-iOSTests test target with Swift Testing framework in `Tests/Lemmeread-iOSTests/`
+- [x] T003 Update `Package.swift` to define iOS app target and test target dependencies
+- [x] T004 Create `.specify/docs/004-ios-client-app/data-model.md` documenting all Swift models matching API responses
+- [x] T005 [P] Create `.specify/docs/004-ios-client-app/research.md` documenting share sheet patterns, network architecture, and technology choices
+- [x] T006 [P] Create `.specify/docs/004-ios-client-app/quickstart.md` with developer environment setup instructions
+- [x] T007 [P] Create `specs/004-ios-client-app/contracts/` directory with API endpoint specifications (4 files minimum)
 
 ### Models & Data Types
 
-- [ ] T008 [P] Create `Sources/Lemmeread-iOS/Models/Job.swift` with Job model (ID, URL, status, timestamps, error message)
-- [ ] T009 [P] Create `Sources/Lemmeread-iOS/Models/Transcript.swift` with transcript model (job ID, text, word count)
-- [ ] T010 [P] Create `Sources/Lemmeread-iOS/Models/Summary.swift` with summary model (job ID, text, timestamp)
-- [ ] T011 [P] Create `Sources/Lemmeread-iOS/Models/APIError.swift` with error types (NetworkError, APIError, InvalidURL)
+- [x] T008 [P] Create `Sources/Lemmeread-iOS/Models/Job.swift` with Job model (ID, URL, status, timestamps, error message)
+- [x] T009 [P] Create `Sources/Lemmeread-iOS/Models/Transcript.swift` with transcript model (job ID, text, word count)
+- [x] T010 [P] Create `Sources/Lemmeread-iOS/Models/Summary.swift` with summary model (job ID, text, timestamp)
+- [x] T011 [P] Create `Sources/Lemmeread-iOS/Models/APIError.swift` with error types (NetworkError, APIError, InvalidURL)
 
 ### Utilities & Configuration
 
-- [ ] T012 [P] Create `Sources/Lemmeread-iOS/Utilities/Constants.swift` with API base URL, endpoints, default polling interval
-- [ ] T013 [P] Create `Sources/Lemmeread-iOS/Utilities/URLExtensions.swift` with YouTube URL validation and ID extraction
-- [ ] T014 [P] Create `Sources/Lemmeread-iOS/Utilities/DateFormatters.swift` with consistent date formatting utilities
+- [x] T012 [P] Create `Sources/Lemmeread-iOS/Utilities/Constants.swift` with API base URL, endpoints, default polling interval
+- [x] T013 [P] Create `Sources/Lemmeread-iOS/Utilities/URLExtensions.swift` with YouTube URL validation and ID extraction
+- [x] T014 [P] Create `Sources/Lemmeread-iOS/Utilities/DateFormatters.swift` with consistent date formatting utilities
 
 ### Networking Foundation
 
-- [ ] T015 Create `Sources/Lemmeread-iOS/Services/APIClient.swift` protocol defining network operations (GET, POST, DELETE) with async/await
-- [ ] T016 Create `Sources/Lemmeread-iOS/Services/APIClient+URLSession.swift` implementing APIClient protocol using URLSession with error handling
-- [ ] T017 Create `Tests/Lemmeread-iOSTests/Mocks/MockAPIClient.swift` for testing without real network calls
-- [ ] T018 Create `Sources/Lemmeread-iOS/Services/NetworkMonitor.swift` to detect offline state using NWPathMonitor
-- [ ] T019 [P] Create `Tests/Lemmeread-iOSTests/APIClientTests.swift` with unit tests for APIClient (request formatting, response parsing, error cases)
+- [x] T015 Create `Sources/Lemmeread-iOS/Services/APIClient.swift` protocol defining network operations (GET, POST, DELETE) with async/await
+- [x] T016 Create `Sources/Lemmeread-iOS/Services/APIClient+URLSession.swift` implementing APIClient protocol using URLSession with error handling
+- [x] T017 Create `Tests/Lemmeread-iOSTests/Mocks/MockAPIClient.swift` for testing without real network calls
+- [x] T018 Create `Sources/Lemmeread-iOS/Services/NetworkMonitor.swift` to detect offline state using NWPathMonitor
+- [x] T019 [P] Create `Tests/Lemmeread-iOSTests/APIClientTests.swift` with unit tests for APIClient (request formatting, response parsing, error cases)
 
 ---
 

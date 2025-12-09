@@ -4,7 +4,8 @@ import PackageDescription
 let package = Package(
     name: "lemmeread-summary-cli",
     platforms: [
-        .macOS(.v14)
+        .macOS(.v14),
+        .iOS(.v15)
     ],
     products: [
         .executable(name: "lemmeread-summary-cli", targets: ["lemmeread-summary-cli"]),
@@ -52,6 +53,17 @@ let package = Package(
             name: "lemmeread-rest-apiTests",
             dependencies: ["lemmeread-rest-api"],
             path: "Tests/lemmeread-rest-apiTests"
+        ),
+        .target(
+            name: "Lemmeread-iOS",
+            dependencies: [],
+            path: "Sources/Lemmeread-iOS",
+            publicHeadersPath: "."
+        ),
+        .testTarget(
+            name: "Lemmeread-iOSTests",
+            dependencies: ["Lemmeread-iOS"],
+            path: "Tests/Lemmeread-iOSTests"
         ),
     ]
 )
